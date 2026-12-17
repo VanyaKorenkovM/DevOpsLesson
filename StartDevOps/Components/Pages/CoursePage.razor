@@ -2,6 +2,7 @@
 @rendermode InteractiveServer
 @using StartDevOps.Services
 @using StartDevOps.Models
+@using StartDevOps.Components
 @inject CourseService CourseService
 @inject TaskService TaskService
 
@@ -68,7 +69,7 @@
 
                         @if (!item.IsLab && IsOpen(item.Id))
                         {
-                            <div class="task-description lesson-content">@item.Content</div>
+                            <MarkdownContent Content="@item.Content" />
                         }
                     </div>
                     @if (item.IsLab)
