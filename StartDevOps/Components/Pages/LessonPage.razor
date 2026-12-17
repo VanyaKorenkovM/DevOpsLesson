@@ -2,6 +2,7 @@
 @rendermode InteractiveServer
 @using StartDevOps.Services
 @using StartDevOps.Models
+@using StartDevOps.Components
 @inject CourseService CourseService
 
 <div class="page-tasks">
@@ -30,7 +31,7 @@
 
         <div class="task-detail-card lab-info-card">
             <h2>@_lesson.Title</h2>
-            <div class="task-description lesson-content">@_lesson.Content</div>
+            <MarkdownContent Content="@_lesson.Content" />
         </div>
     }
 </div>

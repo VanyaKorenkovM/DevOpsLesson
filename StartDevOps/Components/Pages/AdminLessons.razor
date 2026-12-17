@@ -2,12 +2,13 @@
 @rendermode InteractiveServer
 @using StartDevOps.Services
 @using StartDevOps.Models
+@using StartDevOps.Components
 @inject CourseService CourseService
 
 <div class="page-admin">
     <div class="admin-header">
         <h1><i class="fas fa-book-open"></i> Теоретические уроки</h1>
-        <p>Урок состоит из названия и текстового контента. Уроки можно включать в курсы.</p>
+        <p>Контент урока оформляется в Markdown: заголовки и оглавление, жирный/курсив, блоки кода bash с выводом консоли (кнопка «Копировать»), картинки и видео.</p>
     </div>
 
     <div class="admin-toolbar">
@@ -84,11 +85,10 @@
                 <input type="text" @bind="_form.Title" placeholder="Например: Основы файловой системы Linux" />
             </label>
 
-            <label class="field">
-                <span>Контент (текст)</span>
-                <textarea rows="14" @bind="_form.Content"
-                          placeholder="Теоретический материал урока..."></textarea>
-            </label>
+            <div class="field">
+                <span class="field-label">Контент урока (Markdown)</span>
+                <MarkdownEditor @bind-Text="_form.Content" Rows="16" />
+            </div>
 
             @if (!string.IsNullOrEmpty(_error))
             {
